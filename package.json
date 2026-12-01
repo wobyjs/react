@@ -1,6 +1,6 @@
 {
   "name": "@woby/react",
-  "version": "1.0.7",
+  "version": "1.0.15",
   "publishConfig": {
     "access": "public"
   },
@@ -10,20 +10,23 @@
     "url": "https://github.com/wobyjs/usereact.git"
   },
   "scripts": {
-    "git": "git add . && git commit -m \"Bump version\" && git push",
-    "bump": "pnpm version patch",
-    "ver": "powershell -Command \"(Get-Content -Raw -Path package.json | ConvertFrom-Json).version | Out-File -Encoding utf8 ../../public/version.txt; (Get-Content -Raw -Path package.json | ConvertFrom-Json).version | Out-File -Encoding utf8 ./build/version.txt\"",
-    "npmjs": "pnpm publish",
+    "bump": "pnpm version patch --no-git-tag-version",
+    "push": "git push && git push --tags",
+    "npmjs": "pnpm publish --access public",
+    "commit": "pnpm git && pnpm bump && pnpm push",
+    "release": "run-s -c commit npmjs",
     "declaration": "tsc --build --force --declaration --emitDeclarationOnly --declarationMap  --verbose",
     "dev": "vite",
-    "build": "pnpm build:lib && pnpm build:examples",
+    "build": "pnpm build:lib && pnpm build:examples && pnpm bump",
     "build:lib": "vite build --mode lib && pnpm declaration",
     "build:examples": "vite build --mode examples",
     "lint": "eslint .",
     "preview": "vite preview",
     "publish:full": "node scripts/publish.js",
     "deploy:examples": "node scripts/deploy-examples.js",
-    "deploy:full": "node scripts/full-deployment.js"
+    "deploy:full": "node scripts/full-deployment.js",
+    "release:automatic": "semantic-release --extends ../semantic-release.config.js",
+    "commit:help": "echo 'Usage: pnpm run commit' && echo 'This will start the commitizen wizard to create a conventional commit.' && echo 'Follow the prompts to enter commit type, scope, and message.'"
   },
   "peerDependencies": {
     "@lit/react": "^1.0.8",
@@ -33,21 +36,21 @@
     "woby": "^1.58.24"
   },
   "devDependencies": {
-    "@eslint/js": "^9.33.0",
-    "@tailwindcss/vite": "^4.1.13",
-    "@types/node": "^24.3.1",
-    "@types/react": "19.1.10",
-    "@types/react-dom": "19.1.7",
-    "@vitejs/plugin-react": "^5.0.0",
-    "autoprefixer": "^10.4.21",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.7.1",
     "codesandbox": "^2.2.3",
-    "eslint": "^9.33.0",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.20",
-    "globals": "^16.3.0",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.13",
-    "typescript": "^5.9.2",
-    "vite": "^7.1.2"
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
   }
 }
